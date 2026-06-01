@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are You Him?</title>
+    <style>
+        /* إعدادات الخطوط والخلفية الأساسية */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #050508;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية النجوم المتحركة وأجواء الغموض */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at center, #11111d 0%, #050508 100%);
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: blink 3s infinite ease-in-out;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* الحاوية الرئيسية للمحتوى */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 650px;
+            padding: 40px 30px;
+            background: rgba(15, 15, 25, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.02);
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        /* النصوص المشعة */
+        .glow-text {
+            font-weight: 900;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.4);
+            margin-bottom: 30px;
+        }
+
+        /* خانات الإدخال */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #b3b3b3;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #39ff14;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* الزر الأخضر المشع */
+        .btn-next {
+            width: 100%;
+            padding: 15px;
+            background: #00ff66;
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-next:hover {
+            background: #00cc52;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* رسائل الخطأ */
+        .error-message {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            color: #ff3333;
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.3);
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* صفحة النتيجة (أجواء التحقيق) */
+        .result-page {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .investigation-box {
+            border: 2px dashed #ff3333;
+            padding: 25px;
+            border-radius: 12px;
+            background: rgba(20, 10, 10, 0.6);
+            margin-top: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 51, 51, 0.15);
+        }
+
+        .investigation-title {
+            font-size: 2rem;
+            color: #ff3333;
+            text-shadow: 0 0 15px rgba(255, 51, 51, 0.6);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .floating-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+            text-align: justify;
+            animation: floatText 4s infinite ease-in-out;
+        }
+
+        .footer-note {
+            font-size: 1rem;
+            color: #a0a0a0;
+            line-height: 1.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        /* حركات الأنيميشن */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starsContainer"></div>
+
+    <div class="container">
+        
+        <div id="loginPage">
+            <h1 class="glow-text">
+                هل عرفت نفسك؟ إن كنت المقصود أدخل اسمك والرقم المحصور بين 0و100 واطلع على ما يحيرك
+            </h1>
+            
+            <div class="input-group">
+                <label for="username">الاسم:</label>
+                <input type="text" id="username" placeholder="اكتب اسمك هنا..." autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="userNumber">الرقم (بين 0 و 100):</label>
+                <input type="number" id="userNumber" placeholder="اختر رقماً..." min="0" max="100">
+            </div>
+
+            <button class="btn-next" onclick="validateIdentity()">التالي</button>
+            
+            <div class="error-message" id="errorBox"></div>
+        </div>
+
+        <div id="resultPage" class="result-page">
+            <h1 class="investigation-title">ملف التحقيق السرّي</h1>
+            
+            <div class="investigation-box">
+                <p class="floating-text">
+                    مرحبا يا ذكي، ما فاتك ليس شيئا مهما كثيرا لكنك في احدى محادثاتك على منصة الانستغرام تخفيت ولم ترضى بإعلان هويتك، لكنك تركت ألف دليل يدل عليك وأنكرت الحقيقة عندما طرحت عليك، لا بأس بذلك لأن الشخص الذي علم بكل شيء لا يهتم، بل استمتع بهذه اللعبة، في المرة القادمة اذا أردت أن تتخفى ضع حساباتك أولا وأخفِ الأدلة كي لا تكشف، بالتوفيق.
+                </p>
+            </div>
+
+            <p class="footer-note">
+                شكرا على التحقيق في هويتك، ها أنت ذا اكتشفت خطأك فاحذر في المرة القادمة، نتمنى أننا أثرنا الدوبامين في عقلك بهذه الجولة الخفيفة.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // توليد النجوم عشوائياً في الخلفية لأجواء الغموض
+        const starsContainer = document.getElementById('starsContainer');
+        const starCount = 60;
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.width = `${Math.random() * 3}px`;
+            star.style.height = star.style.width;
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // البيانات الصحيحة المطلوبة
+        const correctName = "خيرة";
+        const correctNumber = 24;
+
+        // عداد المحاولات
+        let attemptCount = 1;
+
+        function validateIdentity() {
+            // جلب القيم من الخانات وتجريد الفراغات والتحويل لأرقام
+            const inputName = document.getElementById('username').value.trim();
+            const inputNumber = parseInt(document.getElementById('userNumber').value.trim(), 10);
+            
+            const errorBox = document.getElementById('errorBox');
+            const loginPage = document.getElementById('loginPage');
+            const resultPage = document.getElementById('resultPage');
+
+            // إخفاء صندوق الخطأ مؤقتاً عند كل ضغطة
+            errorBox.style.display = "none";
+
+            // التأكد من ملء الخانات أولاً
+            if (!inputName || isNaN(inputNumber)) {
+                errorBox.textContent = "الرجاء إدخال الاسم والرقم أولاً لإكمال التحقيق!";
+                errorBox.style.display = "block";
+                return;
+            }
+
+            // التحقق من صحة المدخلات
+            const isNameCorrect = (inputName === correctName);
+            const isNumberCorrect = (inputNumber === correctNumber);
+
+            if (isNameCorrect && isNumberCorrect) {
+                // النجاح: إظهار صفحة التحقيق السرية
+                loginPage.style.display = "none";
+                resultPage.style.display = "block";
+            } else {
+                // حالة الفشل
+                if (attemptCount === 1) {
+                    // المحاولة الأولى
+                    if (!isNameCorrect && isNumberCorrect) {
+                        errorBox.textContent = "واو الرقم صحيح، لكن للأسف لست الشخص المقصود، لديك محاولة اخيرة ان أخطأت فيها سنقول لك وداعا.";
+                    } else if (isNameCorrect && !isNumberCorrect) {
+                        errorBox.textContent = "واو أنت الشخص المقصود، لكن الرقم خاطئ يا صاح، لديك محاولة أخرى إن فشلت فيها سنقول لك وداعا ولن تعلم ما يحيرك.";
+                    } else {
+                        errorBox.textContent = "لا الاسم صحيح ولا الرقم صحيح، لديك محاولة اخرى اذا اخطأت فيها سنقول لك وداعا، ولن نعطيك فرصة اخرى.";
+                    }
+                    errorBox.style.display = "block";
+                    attemptCount++; // الانتقال للمحاولة الثانية
+                } else {
+                    // المحاولة الثانية والأخيرة
+                    errorBox.textContent = "نحن آسفون لكن احد البيانات التي ادخلتها خاطئ وهذا يستدعي الوداع لأنه لا توجد فرصة اخرى، لذا.. وداااعا";
+                    errorBox.style.display = "block";
+                    
+                    // تعطيل المدخلات والزر لإنهاء التجربة (الوداع)
+                    document.getElementById('username').disabled = true;
+                    document.getElementById('userNumber').disabled = true;
+                    document.querySelector('.btn-next').disabled = true;
+                    document.querySelector('.btn-next').style.background = "#555";
+                    document.querySelector('.btn-next').style.boxShadow = "none";
+                    document.querySelector('.btn-next').style.cursor = "not-allowed";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
